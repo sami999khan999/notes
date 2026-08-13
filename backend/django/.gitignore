@@ -1,0 +1,45 @@
+# Python bytecode
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# Virtual environments
+**/venv/
+**/.venv/
+**/env/
+**/.env/
+
+# Django-related files
+**/db.sqlite3
+**/media/
+**/staticfiles/
+**/static/
+**/.mypy_cache/
+
+# Environment variables and secrets
+**/.env
+**/.env.*
+**/config/settings/local.py
+**/config/settings/.local/
+
+# Logs and debug files
+**/logs/
+**/*.log
+
+# IDE and editor files
+**/.vscode/
+**/.idea/
+**/.pytest_cache/
+
+# Node.js dependencies (if using a frontend)
+**/node_modules/
+
+# Build and cache files
+**/dist/
+**/build/
+**/coverage/
+
+# OS-generated files
+**/.DS_Store
+**/Thumbs.db

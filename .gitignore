@@ -1,0 +1,96 @@
+# ============================================================
+# Root .gitignore for the notes repo
+# NOTE: git does NOT support trailing "# comments" on a pattern
+# line. Every comment here is on its own line.
+# ============================================================
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Editors / IDEs ---
+.idea/
+.vscode/
+.vs/
+.history/
+*.swp
+*.swo
+*~
+*.bak
+
+# --- Logs ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Node / React / Next ---
+node_modules/
+.next/
+out/
+build/
+dist/
+.cache/
+coverage/
+*.tsbuildinfo
+.parcel-cache/
+
+# --- Expo / React Native ---
+.expo/
+.expo-shared/
+
+# --- Env files (keep the examples) ---
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# --- Python / Django ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+ENV/
+media/
+staticfiles/
+.coverage
+htmlcov/
+
+# --- PHP / Laravel ---
+vendor/
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/logs/*
+!storage/framework/cache/data/.gitignore
+!storage/framework/sessions/.gitignore
+!storage/framework/views/.gitignore
+!storage/logs/.gitignore
+bootstrap/cache/*.php
+
+# --- Databases ---
+# *.sql is intentionally NOT ignored: databases/sql/mysql/ notes are .sql files
+*.sqlite3
+*.db
+db.sqlite3
+
+# --- Prisma / Drizzle generated clients ---
+prisma/generated/
+
+# --- Docker ---
+Dockerfile.orig
+docker-compose.orig
+
+# --- Archives ---
+*.zip
+*.tar
+*.gz
+*.rar
+*.7z

@@ -1,0 +1,95 @@
+{% load static %}
+<!-- Loads the static files, allowing access to static resources like images or stylesheets. -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <!-- Navigation links with dynamic URL generation using the  template tag. -->
+        <!-- The  tag dynamically generates URLs for views based on their name. -->
+
+        <a href="{% url 'test1_home' %}">home</a>
+        <!-- This generates the URL for the view named 'test1_home' in the 'test1' app (root URL). -->
+        <a href="{% url 'test1_about' %}">about</a>
+        <!-- This generates the URL for the view named 'test1_about' in the 'test1' app (about page). -->
+      </nav>
+    </header>
+    <h1>hello</h1>
+    <div>
+      <!-- Displaying the user data passed from the Django view (home) -->
+      <p>Name: {{ name }}</p>
+      <!-- Displays the name from the context dictionary passed from the Django view. -->
+      <p>Age: {{ age }}</p>
+      <!-- Displays the age from the context dictionary passed from the Django view. -->
+      <p>City: {{ city }}</p>
+      <!-- Displays the city from the context dictionary passed from the Django view. -->
+
+      <!-- Example of how to display an array of data using a loop (for example, favorite foods) -->
+      {% comment %}
+      <div>
+        <p>Favorite Foods:</p>
+        {% for foods in favorite_food %}
+        <p>{{ foods }}</p>
+        <!-- Loops through each element in the favorite_food array and displays it. -->
+        {% endfor %}
+      </div>
+      {% endcomment %}
+
+      <!-- Displaying data in a table, such as student's marks and grades -->
+      <table border="1">
+        <tr>
+          <th>Id</th>
+          <!-- Column header for the "Id" -->
+          <th>Sub</th>
+          <!-- Column header for the "Subject" -->
+          <th>Mark</th>
+          <!-- Column header for the "Marks" -->
+          <th>Grade</th>
+          <!-- Column header for the "Grade" -->
+        </tr>
+
+        <!-- Looping through the "stats" data to create rows for each subject -->
+        {% for stat in stats %}
+        <tr>
+          <td>{{ stat.id }}</td>
+          <!-- Displays the id of the current stat object. -->
+          <td>{{ stat.subject }}</td>
+          <!-- Displays the subject name of the current stat object. -->
+          <td>{{ stat.marks }}</td>
+          <!-- Displays the marks for the current subject. -->
+
+          <!-- Conditionals to determine the grade based on marks -->
+          {% if stat.marks >= 90 %}
+          <td>A+</td>
+          <!-- If marks are 90 or above, assigns grade A+. -->
+          {% elif stat.marks >= 80 %}
+          <td>A</td>
+          <!-- If marks are 80 or above, assigns grade A. -->
+          {% elif stat.marks >= 70 %}
+          <td>B</td>
+          <!-- If marks are 70 or above, assigns grade B. -->
+          {% elif stat.marks >= 60 %}
+          <td>C</td>
+          <!-- If marks are 60 or above, assigns grade C. -->
+          {% else %}
+          <td>F</td>
+          <!-- If marks are below 60, assigns grade F (fail). -->
+          {% endif %}
+        </tr>
+        {% endfor %}
+      </table>
+
+      <!-- Displaying images from the static folder using the static template tag -->
+      <img src="{% static 'images/donut-code.gif' %}" alt="Donut" />
+      <!-- Displays an image (gif file) from the static directory. -->
+      <img src="{% static 'images/black-hole.jpg' %}" alt="Black Hole" />
+      <!-- Displays an image (jpg file) from the static directory. -->
+    </div>
+  </body>
+</html>
